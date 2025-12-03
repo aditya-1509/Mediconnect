@@ -19,7 +19,7 @@ export const getAvailableSlots = async (req, res) => {
         const start = new Date(dateFrom);
         const end = new Date(dateTo);
 
-        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
             const dayName = d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase().substring(0, 3);
             
             if (doctor.availability?.days?.includes(dayName)) {
@@ -114,7 +114,7 @@ export const createAppointment = async (req, res) => {
 
         const validated = schema.parse(req.body);
         const appointmentDate = new Date(validated.date);
-        appointmentDate.setHours(0, 0, 0, 0);
+        appointmentDate.setUTCHours(0, 0, 0, 0);
 
         const existing = await Appointment.findOne({ idempotencyKey: validated.idempotencyKey });
         if (existing) {
@@ -125,7 +125,7 @@ export const createAppointment = async (req, res) => {
             doctorId: validated.doctorId,
             date: appointmentDate
         });
-
+        // console.log(slotDoc)
         if (!slotDoc) {
             return res.status(404).json({ message: 'No slots found for this date' });
         }

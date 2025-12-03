@@ -3,10 +3,10 @@ import DoctorSlot from '../models/DoctorSlot.js';
 const generateTimeSlots = (startHour, endHour, intervalMinutes = 15) => {
     const slots = [];
     let current = new Date();
-    current.setHours(startHour, 0, 0, 0);
+    current.setUTCHours(startHour, 0, 0, 0);
     
     const end = new Date();
-    end.setHours(endHour, 0, 0, 0);
+    end.setUTCHours(endHour, 0, 0, 0);
 
     while (current < end) {
         const timeString = current.toLocaleTimeString('en-US', { 
@@ -15,7 +15,7 @@ const generateTimeSlots = (startHour, endHour, intervalMinutes = 15) => {
             hour12: true 
         });
         slots.push({ time: timeString, available: true });
-        current.setMinutes(current.getMinutes() + intervalMinutes);
+        current.setUTCMinutes(current.getUTCMinutes() + intervalMinutes);
     }
     return slots;
 };
@@ -44,8 +44,8 @@ export const generateSlotsForDoctor = async (doctorId, startDate, days = 90) => 
     
     for (let i = 0; i < days; i++) {
         const date = new Date(startDate);
-        date.setDate(date.getDate() + i);
-        date.setHours(0, 0, 0, 0);
+        date.setUTCDate(date.getUTCDate() + i);
+        date.setUTCHours(0, 0, 0, 0);
 
         const { morning, afternoon, evening } = generateDailySlots(date);
 
