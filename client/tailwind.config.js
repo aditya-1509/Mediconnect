@@ -1,0 +1,72 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#178A8A',
+        'primary-dark': '#0F5C58',
+        'secondary': '#115e59',
+        'accent': '#C3E170',
+        'lime': '#C3E170',
+        'sand': '#F8F4EC',
+        'sand-light': '#FDFBF7',
+        'background': '#FAFAFA',
+        'cloud': '#FAFAFA',
+        'slate': '#505B63',
+        'slate-dark': '#3A4349',
+        'gray-50': '#F8F9FA',
+        'gray-100': '#EEF0F2',
+        'gray-400': '#A2A8AE',
+        'gray-600': '#6B7480',
+        'gray-700': '#525D67',
+        text: '#1E1E1E',
+        'sage-light': '#E8F5F4',
+        'beige': '#fff7ed',
+        'green-dark': '#0F5C58',
+      },
+      fontFamily: {
+        'display': ['Inter Tight', 'Inter', 'system-ui', 'sans-serif'],
+        'body': ['Inter', 'SF Pro', 'system-ui', 'sans-serif'],
+        'mono': ['Geist Mono', 'JetBrains Mono', 'monospace'],
+      },
+      spacing: {
+        'xs': '4px',
+        's': '8px',
+        'm': '12px',
+        'l': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontSize: {
+        'display': ['24px', { lineHeight: '1.2', fontWeight: '600', letterSpacing: '-0.01em' }],
+        'heading': ['18px', { lineHeight: '1.3', fontWeight: '600', letterSpacing: '-0.01em' }],
+        'title': ['16px', { lineHeight: '1.4', fontWeight: '500' }],
+        'body': ['14px', { lineHeight: '1.6', fontWeight: '400' }],
+        'meta': ['12px', { lineHeight: '1.5', fontWeight: '400', letterSpacing: '0.01em' }],
+      },
+      boxShadow: {
+        'soft': '0 1px 3px rgba(0, 0, 0, 0.05)',
+        'depth': '0 2px 8px rgba(0, 0, 0, 0.08)',
+        'elevated': '0 4px 12px rgba(0, 0, 0, 0.1)',
+        'primary': '0 2px 10px rgba(23, 138, 138, 0.2)',
+        'hover': '0 6px 16px rgba(0, 0, 0, 0.12)',
+        'apollo': '0 1px 6px rgba(15, 92, 88, 0.08)',
+      },
+      borderRadius: {
+        'card': '8px',
+        'large': '12px',
+        'pill': '999px',
+      },
+      backgroundImage: {
+        'gradient-hero': 'linear-gradient(135deg, #178A8A 0%, #0F5C58 100%)',
+        'gradient-lime': 'linear-gradient(135deg, #C3E170 0%, #A8C957 100%)',
+        'gradient-soft': 'linear-gradient(135deg, #F8F4EC 0%, #FDFBF7 100%)',
+      },
+    },
+  },
+  plugins: [],
+}
